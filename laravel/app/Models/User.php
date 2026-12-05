@@ -26,20 +26,21 @@ use Laravel\Sanctum\HasApiTokens;
  * @property-read Collection<int, File> $files
  */
 
-#[Fillable([
-    'name',
-    'email',
-    'password',
-    'chat_id',
-    'text',
-    'receiver_id',
-    'old_message_id',
-])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, HasApiTokens;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token'
+    ];
 
     /**
      * Get the attributes that should be cast.
