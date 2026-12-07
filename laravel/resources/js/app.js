@@ -7,3 +7,7 @@
  */
 
 import './echo';
+
+window.Echo.private(`chat.2`).listen('.message.sent', function (data) {
+    console.log(data);
+});
